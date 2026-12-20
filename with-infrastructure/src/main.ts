@@ -1,83 +1,82 @@
-'use strict';
+import './style.css';
+import {
+  checkCredentials,
+  validateEmail,
+  validatePassword,
+} from './validation';
 
-/* ---------- Константы и элементы ---------- */
+/* ---------- Типы и константы ---------- */
 
-// Учебная "правильная" пара. В реальном проекте проверка идёт на сервере.
-const VALID_USER = {
-  email: 'student@example.com',
-  password: 'Qwerty123',
-};
+type MessageType = 'error' | 'success';
+
+interface StoredSession {
+  email: string;
+  savedAt: string;
+}
+
+interface Session {
+  email: string;
+  remember: boolean;
+}
 
 const STORAGE_KEY = 'auth-form.session';
-const MIN_PASSWORD_LENGTH = 8;
 const FAKE_REQUEST_DELAY_MS = 1200;
 const SNOWFLAKE_COUNT = 40;
 const BLIZZARD_SNOWFLAKE_COUNT = 80;
 const LOGO_CLICKS_FOR_BLIZZARD = 5;
 
-const PROVIDER_NAMES = {
+const PROVIDER_NAMES: Record<string, string> = {
   google: 'Google',
   github: 'GitHub',
   vk: 'VK',
 };
 
-const form = document.getElementById('login-form');
-const emailInput = document.getElementById('email');
-const passwordInput = document.getElementById('password');
-const rememberCheckbox = document.getElementById('remember');
-const submitButton = form.querySelector('button[type="submit"]');
-const formMessage = document.getElementById('form-message');
-const logo = document.querySelector('.logo');
+/* ---------- Элементы страницы ---------- */
 
-/* ---------- Валидация ---------- */
+function getElement<T extends HTMLElement>(selector: string): T {
+  const element = document.querySelector<T>(selector);
 
-function validateEmail(value) {
-  if (value === '') {
-    return 'Введите e-mail';
+  if (element === null) {
+    throw new Error(`Элемент не найден: ${selector}`);
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (!emailPattern.test(value)) {
-    return 'Проверьте адрес, пример: name@example.com';
-  }
-
-  return '';
+  return element;
 }
 
-function validatePassword(value) {
-  if (value === '') {
-    return 'Введите пароль';
-  }
-
-  if (value.length < MIN_PASSWORD_LENGTH) {
-    return `Пароль короче ${MIN_PASSWORD_LENGTH} символов`;
-  }
-
-  if (!/[A-Za-zА-Яа-яЁё]/.test(value)) {
-    return 'Добавьте в пароль хотя бы одну букву';
-  }
-
-  if (!/\d/.test(value)) {
-    return 'Добавьте в пароль хотя бы одну цифру';
-  }
-
-  return '';
-}
-
-function checkCredentials(email, password) {
-  return email === VALID_USER.email && password === VALID_USER.password;
-}
+const form = getElement<HTMLFormElement>('#login-form');
+const emailInput = getElement<HTMLInputElement>('#email');
+const passwordInput = getElement<HTMLInputElement>('#password');
+const rememberCheckbox = getElement<HTMLInputElement>('#remember');
+const submitButton = getElement<HTMLButtonElement>(
+  '#login-form button[type="submit"]'
+);
+const formMessage = getElement<HTMLElement>('#form-message');
+const logo = getElement<HTMLElement>('.logo');
+const forgotLink = getElement<HTMLAnchorElement>('.link');
 
 /* ---------- Отображение состояний ---------- */
 
-function isInvalid(input) {
-  return input.closest('.field').classList.contains('field--error');
+function getField(input: HTMLInputElement): HTMLElement {
+  const field = input.closest<HTMLElement>('.field');
+
+  if (field === null) {
+    throw new Error(`Для поля #${input.id} не найден контейнер .field`);
+  }
+
+  return field;
 }
 
-function setFieldState(input, errorMessage, shouldShake = true) {
-  const field = input.closest('.field');
-  const errorElement = document.getElementById(`${input.id}-error`);
+function isInvalid(input: HTMLInputElement): boolean {
+  return getField(input).classList.contains('field--error');
+}
+
+function setFieldState(
+  input: HTMLInputElement,
+  errorMessage: string,
+  shouldShake = true
+): void {
+  const field = getField(input);
+  const errorElement = getElement<HTMLElement>(`#${input.id}-error`);
   const wasInvalid = field.classList.contains('field--error');
 
   errorElement.textContent = errorMessage;
@@ -101,16 +100,16 @@ function setFieldState(input, errorMessage, shouldShake = true) {
   field.classList.add('field--error');
 }
 
-function showMessage(text, type) {
+function showMessage(text: string, type?: MessageType): void {
   formMessage.textContent = text;
   formMessage.classList.remove('form-message--error', 'form-message--success');
 
-  if (type) {
+  if (type !== undefined) {
     formMessage.classList.add(`form-message--${type}`);
   }
 }
 
-function setLoading(isLoading) {
+function setLoading(isLoading: boolean): void {
   submitButton.disabled = isLoading;
   submitButton.classList.toggle('button--loading', isLoading);
   submitButton.setAttribute('aria-busy', String(isLoading));
@@ -118,12 +117,24 @@ function setLoading(isLoading) {
 
 /* ---------- Хранение данных ---------- */
 
+function isStoredSession(value: unknown): value is StoredSession {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'email' in value &&
+    typeof value.email === 'string' &&
+    'savedAt' in value &&
+    typeof value.savedAt === 'string'
+  );
+}
+
 // Пароль не сохраняем. В хранилище попадает только e-mail.
-function saveSession(email, remember) {
-  const data = JSON.stringify({
+function saveSession(email: string, remember: boolean): void {
+  const session: StoredSession = {
     email,
     savedAt: new Date().toISOString(),
-  });
+  };
+  const data = JSON.stringify(session);
 
   try {
     if (remember) {
@@ -138,7 +149,7 @@ function saveSession(email, remember) {
   }
 }
 
-function loadSession() {
+function loadSession(): Session | null {
   try {
     const persistent = localStorage.getItem(STORAGE_KEY);
     const temporary = sessionStorage.getItem(STORAGE_KEY);
@@ -148,10 +159,14 @@ function loadSession() {
       return null;
     }
 
-    const { email } = JSON.parse(raw);
+    const parsed: unknown = JSON.parse(raw);
+
+    if (!isStoredSession(parsed)) {
+      return null;
+    }
 
     return {
-      email,
+      email: parsed.email,
       remember: persistent !== null,
     };
   } catch (error) {
@@ -160,7 +175,7 @@ function loadSession() {
   }
 }
 
-function restoreSession() {
+function restoreSession(): void {
   const session = loadSession();
 
   if (session === null) {
@@ -174,7 +189,7 @@ function restoreSession() {
 
 /* ---------- Обработчики событий ---------- */
 
-function handleSubmit(event) {
+function handleSubmit(event: Event): void {
   event.preventDefault();
 
   const email = emailInput.value.trim();
@@ -238,11 +253,19 @@ passwordInput.addEventListener('input', () => {
   }
 });
 
-document.querySelectorAll('.social__button').forEach((button) => {
-  button.addEventListener('click', () => {
-    const providerName = PROVIDER_NAMES[button.dataset.provider];
-    showMessage(`Вход через ${providerName} пока не подключён`);
+document
+  .querySelectorAll<HTMLButtonElement>('.social__button')
+  .forEach((button) => {
+    button.addEventListener('click', () => {
+      const provider = button.dataset.provider ?? '';
+      const providerName = PROVIDER_NAMES[provider] ?? provider;
+      showMessage(`Вход через ${providerName} пока не подключён`);
+    });
   });
+
+forgotLink.addEventListener('click', (event) => {
+  event.preventDefault();
+  showMessage('Восстановление пароля пока не подключено');
 });
 
 /* ---------- Снежинки и пасхалка ---------- */
@@ -252,7 +275,7 @@ snowLayer.className = 'snowfall';
 snowLayer.setAttribute('aria-hidden', 'true');
 document.body.append(snowLayer);
 
-function createSnowflake() {
+function createSnowflake(): HTMLSpanElement {
   const flake = document.createElement('span');
 
   flake.className = 'snowflake';
@@ -266,7 +289,7 @@ function createSnowflake() {
   return flake;
 }
 
-function startSnowfall(count) {
+function startSnowfall(count: number): void {
   const prefersReducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;

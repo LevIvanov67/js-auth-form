@@ -1,86 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Вход в аккаунт</title>
-  <script type="module" src="/src/main.ts"></script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Перейти к форме входа</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход в аккаунт</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к форме входа</a>
 
-  <header class="site-header">
-    <p class="logo">AuthForm</p>
-  </header>
+    <header class="site-header">
+      <p class="logo">AuthForm</p>
+    </header>
 
-  <main id="main" class="page">
-    <section class="card" aria-labelledby="form-title">
-      <h1 id="form-title">Вход в аккаунт</h1>
-      <p class="card__subtitle">Войдите, чтобы продолжить</p>
+    <main id="main" class="page">
+      <section class="card" aria-labelledby="form-title">
+        <h1 id="form-title">Вход в аккаунт</h1>
+        <p class="card__subtitle">Войдите, чтобы продолжить</p>
 
-      <div class="social" role="group" aria-label="Вход через социальные сети">
-        <button type="button" class="social__button" data-provider="google">
-          Войти через Google
-        </button>
-        <button type="button" class="social__button" data-provider="github">
-          Войти через GitHub
-        </button>
-        <button type="button" class="social__button" data-provider="vk">
-          Войти через VK
-        </button>
-      </div>
-
-      <p class="divider"><span>или по e-mail и паролю</span></p>
-
-      <form id="login-form" novalidate>
-        <div class="field">
-          <label for="email">E-mail</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            autocomplete="username"
-            placeholder="name@example.com"
-            required
-            aria-describedby="email-error"
-          >
-          <p class="field__error" id="email-error"></p>
+        <div
+          class="social"
+          role="group"
+          aria-label="Вход через социальные сети"
+        >
+          <button type="button" class="social__button" data-provider="google">
+            Войти через Google
+          </button>
+          <button type="button" class="social__button" data-provider="github">
+            Войти через GitHub
+          </button>
+          <button type="button" class="social__button" data-provider="vk">
+            Войти через VK
+          </button>
         </div>
 
-        <div class="field">
-          <label for="password">Пароль</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            autocomplete="current-password"
-            minlength="8"
-            required
-            aria-describedby="password-hint password-error"
-          >
-          <p class="field__hint" id="password-hint">
-            Не короче 8 символов, с буквой и цифрой
-          </p>
-          <p class="field__error" id="password-error"></p>
-        </div>
+        <p class="divider"><span>или по e-mail и паролю</span></p>
 
-        <div class="form-row">
-          <div class="checkbox">
-            <input type="checkbox" id="remember" name="remember">
-            <label for="remember">Сохранять сессию</label>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              autocomplete="username"
+              placeholder="name@example.com"
+              required
+              aria-describedby="email-error"
+            />
+            <p class="field__error" id="email-error"></p>
           </div>
-          <a class="link" href="#">Забыли пароль?</a>
-        </div>
 
-        <button type="submit" class="button button--primary">Войти</button>
+          <div class="field">
+            <label for="password">Пароль</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              minlength="8"
+              required
+              aria-describedby="password-hint password-error"
+            />
+            <p class="field__hint" id="password-hint">
+              Не короче 8 символов, с буквой и цифрой
+            </p>
+            <p class="field__error" id="password-error"></p>
+          </div>
 
-        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-  </main>
+          <div class="form-row">
+            <div class="checkbox">
+              <input type="checkbox" id="remember" name="remember" />
+              <label for="remember">Сохранять сессию</label>
+            </div>
+            <a class="link" href="#">Забыли пароль?</a>
+          </div>
 
-  <footer class="site-footer">
-    <p>© 2026 AuthForm. Учебный проект.</p>
-  </footer>
-</body>
+          <button type="submit" class="button button--primary">Войти</button>
+
+          <p
+            class="form-message"
+            id="form-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 AuthForm. Учебный проект.</p>
+    </footer>
+  </body>
 </html>

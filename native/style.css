@@ -459,3 +459,29 @@ input[type="password"]:focus {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Снегопад (бонус) ---------- */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: -2rem;
+  color: #ffffff;
+  user-select: none;
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translateY(-2rem) rotate(0deg);
+  }
+  to {
+    transform: translateY(105vh) rotate(360deg);
+  }
+}

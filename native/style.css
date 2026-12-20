@@ -1,0 +1,461 @@
+/* ---------- Переменные и сброс ---------- */
+:root {
+  --color-text: #1f2430;
+  --color-muted: #5b6475;
+  --color-surface: #ffffff;
+  --color-border: #c9ced8;
+  --color-primary: #4f46e5;
+  --color-primary-dark: #4338ca;
+  --color-error: #b3261e;
+  --color-success: #1b6e3c;
+  --radius: 12px;
+  --shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Базовые стили тегов ---------- */
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e1b4b, #312e81, #1e3a8a, #3730a3);
+  background-size: 300% 300%;
+  animation: gradient-shift 18s ease infinite;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+/* ---------- Шапка, подвал, ссылка-пропуск ---------- */
+.site-header {
+  padding: 1rem 1.25rem;
+}
+
+.logo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.site-footer {
+  padding: 1rem 1.25rem;
+  font-size: 0.875rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.skip-link {
+  position: absolute;
+  top: -3rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  color: #1e1b4b;
+  background: #ffffff;
+  border-radius: 0 0 8px 8px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ---------- Карточка ---------- */
+.page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.card {
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.5rem 1.25rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: card-in 0.5s ease both;
+}
+
+.card__subtitle {
+  margin-bottom: 1.25rem;
+  color: var(--color-muted);
+}
+
+/* ---------- Вход через соцсети ---------- */
+.social {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.social__button {
+  padding: 0.65rem 1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-text);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.1s ease;
+}
+
+.social__button:hover {
+  background: #f3f4f8;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+.social__button:active {
+  transform: scale(0.98);
+}
+
+.social__button:focus-visible,
+.link:focus-visible,
+.checkbox input:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+[data-provider="google"] {
+  border-left: 4px solid #ea4335;
+}
+
+[data-provider="github"] {
+  border-left: 4px solid #24292f;
+}
+
+[data-provider="vk"] {
+  border-left: 4px solid #0077ff;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* ---------- Форма ---------- */
+#login-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.field:focus-within label {
+  color: var(--color-primary-dark);
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font: inherit;
+  color: var(--color-text);
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+input::placeholder {
+  color: #6b7385;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.25);
+}
+
+.field__hint {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.field__error {
+  min-height: 1.25em;
+  font-size: 0.8125rem;
+  color: var(--color-error);
+}
+
+/* Состояния, которые будет включать JS */
+.field--error input {
+  border-color: var(--color-error);
+  background: #fff6f5;
+  animation: shake 0.4s ease;
+}
+
+.field--error input:focus {
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.2);
+}
+
+.field--valid input {
+  border-color: var(--color-success);
+}
+
+/* ---------- Чекбокс и ссылка ---------- */
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.checkbox label {
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.checkbox input {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  background: #ffffff;
+  border: 2px solid #6b7385;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.checkbox input::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  background: #ffffff;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform 0.15s ease;
+}
+
+.checkbox input:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkbox input:checked::before {
+  transform: scale(1);
+}
+
+.link {
+  font-size: 0.9375rem;
+  color: var(--color-primary-dark);
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #312e81;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- Кнопка входа ---------- */
+.button {
+  position: relative;
+  padding: 0.8rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.1s ease, opacity 0.2s ease;
+}
+
+.button--primary {
+  color: #ffffff;
+  background: var(--color-primary);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+
+.button--primary:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+
+.button--primary:focus-visible {
+  outline: 3px solid #1e1b4b;
+  outline-offset: 3px;
+}
+
+.button--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Состояние загрузки (включает JS) */
+.button--loading {
+  color: transparent;
+  pointer-events: none;
+}
+
+.button--loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: auto;
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ---------- Сообщение под формой ---------- */
+#form-message {
+  min-height: 1.5em;
+  font-weight: 600;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+
+.form-message--error {
+  color: var(--color-error);
+}
+
+.form-message--success {
+  color: var(--color-success);
+}
+
+/* ---------- Анимации ---------- */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Адаптивность (mobile-first) ---------- */
+@media (min-width: 30em) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+}
+
+@media (min-width: 48em) {
+  .site-header,
+  .site-footer {
+    padding-inline: 2.5rem;
+  }
+
+  .card {
+    max-width: 30rem;
+    padding: 2.5rem;
+  }
+}
+
+/* Пользователям, которым вредна анимация */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
